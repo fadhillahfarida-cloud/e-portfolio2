@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="id"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260624-03-b2656cb"}');</script><script src="/_sdk/558340785a07a8b2.telemetry_sdk.js" integrity="sha512-w6huTWybcELc18WJb0w+HZlX471QfzMUh7gbslB6onKoaFEogFDmOPMV5FcEo5/Ws8CyGWJgk7MOklfxKnVegA=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Portfolio 2 PPG Prajabatan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <style>
+        :root { --blue: #4FC3F7; --blue-dark: #0288D1; --yellow: #FFD54F; --yellow-dark: #FFA000; }
+        body { font-family: 'DM Sans', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--yellow); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .timeline-scroll { overflow-x: auto; scrollbar-width: thin; }
+        .timeline-scroll::-webkit-scrollbar { height: 6px; }
+        .timeline-scroll::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+        .timeline-item { min-width: 200px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .timeline-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .timeline-item.active { border-color: var(--blue-dark); background: #E1F5FE; }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; }
+        .lightbox.open { display: flex; }
+        .skill-card { transition: transform 0.3s; }
+        .skill-card:hover { transform: scale(1.05); }
+        .badge { transition: transform 0.3s, box-shadow 0.3s; }
+        .badge:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(79,195,247,0.3); }
+        html { scroll-behavior: smooth; }
+    </style>
+  <script src="/_sdk/458114e02319f6fb.data_sdk.js" type="text/javascript" integrity="sha512-MqxhlifLEIhxYPJAUg/WtiC5CY0R45RHAAwK31m2gePcEv6/zWdaNb/OHXNXZYtkB4TsvIOYMOacwywX7AXC3g=="></script>
+  <script src="/_sdk/c2d1d5313c51ffe1.resizing_sdk.js" type="text/javascript" integrity="sha512-qQAMemJMRFZxVvjytpvZJuJZ53CEj6hm6koWfforoCmGBxf4dwDWZGux307fbsvtDxdw8x4TQSA+OoNoE6FzlQ=="></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full text-gray-800" style="background: #ffffff"><!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-sm z-50">
+   <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-14"><a href="#beranda" class="font-bold text-sm" style="color: var(--blue-dark)">E-Portfolio PPG</a>
+     <div class="hidden lg:flex gap-4 text-xs font-medium"><a href="#beranda" class="nav-link text-gray-600 hover:text-blue-700">Beranda</a> <a href="#profil" class="nav-link text-gray-600 hover:text-blue-700">Profil</a> <a href="#artefak" class="nav-link text-gray-600 hover:text-blue-700">Artefak</a> <a href="#penilaian" class="nav-link text-gray-600 hover:text-blue-700">Penilaian</a> <a href="#analisis" class="nav-link text-gray-600 hover:text-blue-700">Analisis</a> <a href="#refleksi" class="nav-link text-gray-600 hover:text-blue-700">Refleksi</a> <a href="#filosofi" class="nav-link text-gray-600 hover:text-blue-700">Filosofi</a> <a href="#teori" class="nav-link text-gray-600 hover:text-blue-700">Teori</a> <a href="#model" class="nav-link text-gray-600 hover:text-blue-700">Model Guru</a> <a href="#dokumentasi" class="nav-link text-gray-600 hover:text-blue-700">Dokumentasi</a>
+     </div><button id="mobile-menu-btn" class="lg:hidden p-2"><i data-lucide="menu" style="width:20px;height:20px"></i></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden pb-3 flex flex-wrap gap-2 text-xs font-medium"><a href="#beranda" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Beranda</a> <a href="#profil" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Profil</a> <a href="#artefak" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Artefak</a> <a href="#penilaian" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Penilaian</a> <a href="#analisis" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Analisis</a> <a href="#refleksi" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Refleksi</a> <a href="#filosofi" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Filosofi</a> <a href="#teori" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Teori</a> <a href="#model" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Model Guru</a> <a href="#dokumentasi" class="px-2 py-1 rounded bg-blue-50 text-blue-700">Dokumentasi</a>
+    </div>
+   </div>
+  </nav><!-- BERANDA -->
+  <section id="beranda" data-template-id="hero-section" class="canva-section w-full pt-20 pb-16 px-4 text-center" style="background: linear-gradient(135deg, #E1F5FE 0%, #FFF9C4 50%, #ffffff 100%);">
+   <div class="max-w-4xl mx-auto fade-in">
+    <h1 data-template-id="hero-title" class="canva-text font-display text-4xl md:text-5xl mb-6" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 32px;">E-Portfolio 2 PPG Prajabatan</h1>
+    <div class="w-36 h-36 md:w-44 md:h-44 mx-auto rounded-full overflow-hidden border-4 shadow-lg mb-6" style="border-color: var(--yellow)"><img data-template-id="hero-photo" class="canva-image w-full h-full object-cover" loading="lazy" src="fotodiri1.jpeg" alt="Foto profil mahasiswa PPG">
+    </div>
+    <h2 data-template-id="hero-name" class="canva-text text-2xl font-bold mb-2" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 28px;">Fadhillah Nur Farida</h2>
+    <p data-template-id="hero-prodi" class="canva-text text-lg text-gray-600 mb-1" style="color: rgb(74, 85, 104); font-weight: 400; font-style: normal; font-size: 16px;">Program Studi Pendidikan Bahasa dan Sastra Indonesia</p>
+    <p data-template-id="hero-univ" class="canva-text text-gray-500 mb-6" style="color: rgb(113, 128, 150); font-weight: 400; font-style: normal; font-size: 16px;">Universitas Tidar</p><a href="#profil" data-template-id="hero-cta" class="canva-button inline-block px-6 py-3 rounded-full font-semibold text-white shadow-lg hover:shadow-xl transition-all" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Profil</a>
+   </div>
+  </section><!-- PROFIL MAHASISWA -->
+  <section id="profil" class="w-full py-16 px-4 bg-white">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="profil-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Profil Mahasiswa</h2><!-- Identitas Diri -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12 fade-in">
+     <div class="md:col-span-1 flex justify-center">
+      <div class="w-40 h-40 rounded-full overflow-hidden border-4 shadow-md" style="border-color: var(--blue)"><img data-template-id="profil-photo" class="canva-image w-full h-full object-cover" loading="lazy" src="fotodiri2.jpeg" alt="Foto diri Fadhillah Nur Farida">
+      </div>
+     </div>
+     <div data-template-id="profil-card" class="canva-card md:col-span-2 rounded-xl p-6 shadow-md border-l-4" style="border-color: var(--blue); background: #f0f9ff">
+      <h3 data-template-id="profil-identitas-title" class="canva-text font-bold text-xl mb-4 flex items-center gap-2" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Identitas Diri</h3>
+      <div class="space-y-2 text-gray-700">
+       <p data-template-id="profil-nama" class="canva-text" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Nama: Fadhillah Nur Farida</p>
+       <p data-template-id="profil-prodi" class="canva-text" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Program Studi: Pendidikan Bahasa dan Sastra Indonesia</p>
+       <p data-template-id="profil-daerah" class="canva-text" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Asal Daerah: Magelang</p>
+      </div>
+     </div>
+    </div><!-- Narasi Profil -->
+    <div class="fade-in mb-12">
+     <h3 data-template-id="narasi-title" class="canva-text font-bold text-xl mb-4" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Narasi Profil</h3>
+     <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div class="rounded-xl overflow-hidden shadow-md"><img data-template-id="magelang-photo" class="canva-image w-full h-56 object-cover" loading="lazy" src="https://images.pexels.com/photos/18553927/pexels-photo-18553927.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Candi Borobudur, Magelang, Jawa Tengah">
+      </div>
+      <p data-template-id="narasi-desc" class="canva-text text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Saya Fadhillah Nur Farida, mahasiswa Program Pendidikan Profesi Guru (PPG) yang berasal dari Magelang, Jawa Tengah. Magelang merupakan daerah yang kaya akan keindahan alam, budaya, dan sejarah. Kota ini dikenal dengan julukan "Tuin van Java" karena dikelilingi oleh lima gunung, yaitu Merapi, Merbabu, Sumbing, Telomoyo, dan Perbukitan Menoreh. Selain mempunyai Candi Borobudur sebagai salah satu warisan budaya dunia, Magelang juga dijuluki Kota Sejuta Bunga karena suasananya yang asri dan sejuk. Magelang menjadi tempat yang nyaman untuk tumbuh dan belajar.</p>
+     </div>
+    </div><!-- Tokoh Inspiratif -->
+    <div class="fade-in mb-12">
+     <h3 data-template-id="tokoh-title" class="canva-text font-bold text-xl mb-4" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Tokoh Inspiratif</h3>
+     <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div class="rounded-xl overflow-hidden shadow-md"><img data-template-id="mandela-photo" class="canva-image w-full h-56 object-cover" loading="lazy" src="inspiratif.jpg" alt="Patung Nelson Mandela dengan tangan terangkat">
+      </div>
+      <p data-template-id="tokoh-desc" class="canva-text text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Nelson Mandela menunjukkan bahwa pendidikan merupakan salah satu alat paling kuat untuk membawa perubahan. Nelson Mandela menghabiskan 27 tahun di penjara karena perjuangannya melawan sistem apartheid di Afrika Selatan. Perjuangannya dalam memperjuangkan kesetaraan, keadilan, dan hak setiap individu. Sebagai calon guru, saya terinspirasi oleh keyakinan beliau bahwa pendidikan dapat mengubah kehidupan seseorang dan membangun masa depan yang lebih baik. Nilai itu mendorong saya untuk menjadi pendidik yang tidak hanya mengajar, tetapi juga mampu membimbing dan memberikan kesempatan kepada peserta didik untuk berkembang sesuai potensi yang mereka miliki.</p>
+     </div>
+    </div><!-- Quotes -->
+    <div data-template-id="quotes-card" class="canva-card fade-in rounded-xl p-8 text-center shadow-md" style="background: linear-gradient(135deg, #E1F5FE, #FFF9C4)">
+     <p data-template-id="quotes-text" class="canva-text text-xl italic font-medium" style="color: rgb(2, 136, 209); font-weight: 400; font-style: italic; font-size: 22px;">"Education is the most powerful weapon which you can use to change the world." — Nelson Mandela</p>
+    </div>
+   </div>
+  </section><!-- ARTEFAK PRODUK -->
+  <section id="artefak" class="w-full py-16 px-4" style="background: #FAFAFA">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="artefak-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Artefak Produk Rencana dan Perangkat Pembelajaran</h2><!-- RPP -->
+    <h3 data-template-id="rpp-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Rencana Pembelajaran Mendalam</h3>
+    <div class="grid md:grid-cols-2 gap-6 mb-12 fade-in">
+     <div data-template-id="rpp-modul1-card" class="canva-card rounded-xl p-6 bg-white shadow-md border-t-4" style="border-color: var(--blue); background: rgb(255, 255, 255);">
+      <h4 data-template-id="rpp-modul1-title" class="canva-text font-bold mb-3" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 16px;">Modul 1 — Teks Laporan</h4>
+      <p data-template-id="rpp-modul1-desc" class="canva-text text-gray-600 text-sm mb-4" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">RPP untuk kelas IX dengan fokus pada teks laporan, elemen menyimak dan berbicara.</p><a href="https://drive.google.com/file/d/1iOMkzqr7DG9xihNjd2zjCVAkTkwcwwXR/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="rpp-modul1-btn" class="canva-button inline-block px-4 py-2 rounded-lg text-white text-sm font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+     </div>
+     <div data-template-id="rpp-modul2-card" class="canva-card rounded-xl p-6 bg-white shadow-md border-t-4" style="border-color: var(--yellow); background: rgb(255, 255, 255);">
+      <h4 data-template-id="rpp-modul2-title" class="canva-text font-bold mb-3" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 16px;">Modul 2 — Teks Puisi</h4>
+      <p data-template-id="rpp-modul2-desc" class="canva-text text-gray-600 text-sm mb-4" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">RPP untuk kelas VIII dengan fokus pada teks puisi, elemen menulis.</p><a href="https://drive.google.com/file/d/189jwhjonk9JBjj82m2kEOXQsOQpUesaA/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="rpp-modul2-btn" class="canva-button inline-block px-4 py-2 rounded-lg text-white text-sm font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+     </div>
+    </div><!-- Media Pembelajaran Timeline -->
+    <h3 data-template-id="media-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Media Pembelajaran</h3>
+    <div class="timeline-scroll flex gap-6 pb-4 mb-12 fade-in">
+     <div data-template-id="media1-card" class="canva-card timeline-item flex-shrink-0 w-64 rounded-xl p-5 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center mb-3" style="background: var(--blue)">
+       <span class="text-white font-bold">1</span>
+      </div>
+      <h4 data-template-id="media1-title" class="canva-text font-bold mb-2" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 16px;">Media Kelas IX</h4>
+      <p data-template-id="media1-desc" class="canva-text text-gray-600 text-sm mb-3" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Media pembelajaran interaktif untuk siswa kelas 9.</p><a href="https://drive.google.com/file/d/1v6Oz2x69zPYFPatuQK-h6Kw4snMRBprb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-sm font-medium" style="color: var(--blue-dark)">Lihat Dokumen →</a>
+     </div>
+     <div class="flex-shrink-0 flex items-center">
+      <i data-lucide="arrow-right" style="color: var(--blue); width:24px"></i>
+     </div>
+     <div data-template-id="media2-card" class="canva-card timeline-item flex-shrink-0 w-64 rounded-xl p-5 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center mb-3" style="background: var(--yellow)">
+       <span class="text-white font-bold">2</span>
+      </div>
+      <h4 data-template-id="media2-title" class="canva-text font-bold mb-2" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 16px;">Media Kelas VIII</h4>
+      <p data-template-id="media2-desc" class="canva-text text-gray-600 text-sm mb-3" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Media pembelajaran interaktif untuk siswa kelas 8.</p><a href="https://drive.google.com/file/d/1fSVSTZ3kpD_OGXkLU3c5GoObOJelbyQg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-sm font-medium" style="color: var(--blue-dark)">Lihat Dokumen →</a>
+     </div>
+    </div><!-- LKPD -->
+    <h3 data-template-id="lkpd-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Hasil LKPD Siswa</h3>
+    <div data-template-id="lkpd-card" class="canva-card rounded-xl p-6 bg-white shadow-md mb-12 fade-in text-center" style="background: rgb(255, 255, 255);">
+     <p data-template-id="lkpd-desc" class="canva-text text-gray-600 mb-4" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">LKPD siswa kelas VIII — Teks Puisi</p><a href="https://drive.google.com/file/d/1bfsFNlXWxy9PL2WiIU3VjSFnUYbbbwQi/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lkpd-btn" class="canva-button inline-block px-4 py-2 rounded-lg text-white text-sm font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+    </div><!-- Video -->
+    <h3 data-template-id="video-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Video Pembelajaran</h3>
+    <div class="max-w-2xl mx-auto fade-in mb-4">
+     <div data-template-id="video1-card" class="canva-card rounded-xl p-6 bg-white shadow-md border-t-4" style="border-color: var(--blue); background: rgb(255, 255, 255);">
+      <h4 data-template-id="video1-title" class="canva-text font-bold mb-3" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 16px;">Video Pembelajaran</h4>
+      <p data-template-id="video1-desc" class="canva-text text-gray-600 text-sm mb-4" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Video pembelajaran untuk siswa kelas IX tentang teks laporan.</p><a href="https://youtu.be/fzYymfGO2o8?si=uvihi-z7Oe4d1EJ_" target="_blank" rel="noopener noreferrer" data-template-id="video1-btn" class="canva-button inline-block px-4 py-2 rounded-lg text-white text-sm font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Video</a>
+     </div>
+    </div>
+   </div>
+  </section><!-- PENILAIAN -->
+  <section id="penilaian" class="w-full py-16 px-4 bg-white">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="penilaian-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Penilaian Guru Pamong</h2><!-- Lampiran 7 -->
+    <h3 data-template-id="lamp7-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Lampiran 7</h3>
+    <div class="timeline-scroll flex gap-6 pb-4 mb-12 fade-in">
+     <div data-template-id="lamp7-1-card" class="canva-card timeline-item flex-shrink-0 w-64 rounded-xl p-5 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center mb-3" style="background: var(--blue)">
+       <span class="text-white font-bold">1</span>
+      </div>
+      <h4 data-template-id="lamp7-1-title" class="canva-text font-bold mb-2" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 16px;">Asistensi 1</h4><a href="https://drive.google.com/file/d/1IXHWSntR_bnwjWUuOkGJYGUaLhJDQuJp/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp7-1-btn" class="canva-button inline-block px-4 py-2 rounded-lg text-white text-sm font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+     </div>
+     <div class="flex-shrink-0 flex items-center">
+      <i data-lucide="arrow-right" style="color: var(--blue); width:24px"></i>
+     </div>
+     <div data-template-id="lamp7-2-card" class="canva-card timeline-item flex-shrink-0 w-64 rounded-xl p-5 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center mb-3" style="background: var(--yellow)">
+       <span class="text-white font-bold">2</span>
+      </div>
+      <h4 data-template-id="lamp7-2-title" class="canva-text font-bold mb-2" style="color: rgb(26, 26, 26); font-weight: 700; font-style: normal; font-size: 16px;">Asistensi 2</h4><a href="https://drive.google.com/file/d/1PwzW1tHTllNpv2mOdaukx-nhjumD9-zX/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp7-2-btn" class="canva-button inline-block px-4 py-2 rounded-lg text-white text-sm font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+     </div>
+    </div><!-- Lampiran 8 -->
+    <h3 data-template-id="lamp8-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Lampiran 8 — Praktik Pembelajaran Terbimbing</h3>
+    <div class="timeline-scroll flex gap-4 pb-4 fade-in">
+     <div data-template-id="lamp8-1-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--blue)">
+       <span class="text-white font-bold">1</span>
+      </div>
+      <h4 data-template-id="lamp8-1-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 1</h4><a href="https://drive.google.com/file/d/1FSkLgEib_P9KfkTCGXc5Z2Hwzy6P0ev3/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-1-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+     <div data-template-id="lamp8-2-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--yellow)">
+       <span class="text-white font-bold">2</span>
+      </div>
+      <h4 data-template-id="lamp8-2-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 2</h4><a href="https://drive.google.com/file/d/1bYIjbkDnMzYjtPYRANDH1y86m-UO5rrT/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-2-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+     <div data-template-id="lamp8-3-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--blue)">
+       <span class="text-white font-bold">3</span>
+      </div>
+      <h4 data-template-id="lamp8-3-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 3</h4><a href="https://drive.google.com/file/d/18Red0pWgCFFbrDcCPU87B3AV_8Vvqpo_/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-3-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+     <div data-template-id="lamp8-4-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--yellow)">
+       <span class="text-white font-bold">4</span>
+      </div>
+      <h4 data-template-id="lamp8-4-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 4</h4><a href="https://drive.google.com/file/d/1TfosTYyznFRCadEXA9WOzLq_Xa7XR5i3/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-4-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+     <div data-template-id="lamp8-5-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--blue)">
+       <span class="text-white font-bold">5</span>
+      </div>
+      <h4 data-template-id="lamp8-5-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 5</h4><a href="https://drive.google.com/file/d/1ma3ZuTIuuJZfUJViaSWjA2oOfRehbqch/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-5-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+     <div data-template-id="lamp8-6-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--yellow)">
+       <span class="text-white font-bold">6</span>
+      </div>
+      <h4 data-template-id="lamp8-6-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 6</h4><a href="https://drive.google.com/file/d/1ekVEPav2rmeURYdz5X8QMetHFURRAqtQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-6-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+     <div data-template-id="lamp8-7-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--blue)">
+       <span class="text-white font-bold">7</span>
+      </div>
+      <h4 data-template-id="lamp8-7-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 7</h4><a href="https://drive.google.com/file/d/1f2FPeC5CqEkkHVV-9jE17KiEgRVmYX6m/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-7-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+     <div data-template-id="lamp8-8-card" class="canva-card timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100" style="background: rgb(255, 255, 255);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center mb-2 text-xs" style="background: var(--yellow)">
+       <span class="text-white font-bold">8</span>
+      </div>
+      <h4 data-template-id="lamp8-8-title" class="canva-text font-bold text-sm mb-2" style="color: rgb(26, 26, 26); font-weight: 600; font-style: normal; font-size: 16px;">Terbimbing 8</h4><a href="https://drive.google.com/file/d/1Vi-ibLpt5V86zbrwNAtEFhwL_PYbh6CJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="lamp8-8-btn" class="canva-button inline-block px-3 py-1 rounded-lg text-white text-xs font-medium" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Lihat</a>
+     </div>
+    </div>
+   </div>
+  </section><!-- ANALISIS ARTEFAK -->
+  <section id="analisis" class="w-full py-16 px-4" style="background: #FAFAFA">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="analisis-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Analisis Artefak</h2>
+    <div class="timeline-scroll flex gap-4 pb-4 mb-8 fade-in"><button type="button" class="analisis-tab timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100 text-left active" data-target="analisis-modul1"> <span class="text-2xl mb-2 block">📄</span> <span class="font-bold text-sm">Modul 1</span><br><span class="text-xs text-gray-500">Teks Laporan</span> </button>
+     <div class="flex-shrink-0 flex items-center">
+      <i data-lucide="arrow-right" style="color: var(--blue); width:20px"></i>
+     </div><button type="button" class="analisis-tab timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100 text-left" data-target="analisis-modul2"> <span class="text-2xl mb-2 block">📄</span> <span class="font-bold text-sm">Modul 2</span><br><span class="text-xs text-gray-500">Teks Puisi</span> </button>
+     <div class="flex-shrink-0 flex items-center">
+      <i data-lucide="arrow-right" style="color: var(--blue); width:20px"></i>
+     </div><button type="button" class="analisis-tab timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100 text-left" data-target="analisis-media1"> <span class="text-2xl mb-2 block">💻</span> <span class="font-bold text-sm">Media 1</span><br><span class="text-xs text-gray-500">Kelas IX</span> </button>
+     <div class="flex-shrink-0 flex items-center">
+      <i data-lucide="arrow-right" style="color: var(--blue); width:20px"></i>
+     </div><button type="button" class="analisis-tab timeline-item flex-shrink-0 w-52 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100 text-left" data-target="analisis-media2"> <span class="text-2xl mb-2 block">💻</span> <span class="font-bold text-sm">Media 2</span><br><span class="text-xs text-gray-500">Kelas VIII</span> </button>
+    </div><!-- Analisis Content Panels -->
+    <div id="analisis-modul1" class="analisis-panel fade-in">
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div data-template-id="a-m1-konteks" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--blue); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">📌 Konteks</h4>
+       <p data-template-id="a-m1-konteks-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Rencana Pelaksanaan Pembelajaran (RPP) ini digunakan pada kelas IX pada materi teks laporan dengan fokus pada elemen menyimak dan berbicara. Pembelajaran dilaksanakan dengan memanfaatkan media video sebagai stimulus utama untuk melatih kemampuan siswa dalam memahami informasi dan merespons isi video secara lisan.</p>
+      </div>
+      <div data-template-id="a-m1-tujuan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--yellow); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">🎯 Tujuan</h4>
+       <p data-template-id="a-m1-tujuan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">RPP ini bertujuan agar siswa mampu menjawab pertanyaan berdasarkan isi video yang telah disimak secara tepat dan percaya diri. Selain itu, siswa juga diharapkan mampu meningkatkan keterampilan menyimak secara aktif serta mengembangkan kemampuan berbicara dalam menyampaikan jawaban.</p>
+      </div>
+      <div data-template-id="a-m1-kelebihan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(76, 175, 80); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⭐ Kelebihan</h4>
+       <p data-template-id="a-m1-kelebihan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kelebihan dari penerapan RPP ini adalah siswa menjadi lebih aktif dalam pembelajaran karena adanya sistem poin atau penghargaan bagi siswa yang mampu menjawab pertanyaan dengan benar. Hal ini meningkatkan motivasi dan keterlibatan siswa dalam proses pembelajaran.</p>
+      </div>
+      <div data-template-id="a-m1-kekurangan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(255, 112, 67); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⚠️ Kekurangan</h4>
+       <p data-template-id="a-m1-kekurangan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kekurangan dari pelaksanaan pembelajaran ini adalah guru mengalami kesulitan dalam mengendalikan kelas karena antusiasme siswa yang tinggi saat berebut menjawab pertanyaan, sehingga kelas menjadi kurang kondusif.</p>
+      </div>
+      <div data-template-id="a-m1-teori" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4 md:col-span-2" style="border-color: rgb(156, 39, 176); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">📚 Analisis Teori</h4>
+       <p data-template-id="a-m1-teori-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">RPP ini menggunakan teori Behaviorisme yang menekankan pada hubungan stimulus dan respons dalam pembelajaran. Pemberian kuis dan penghargaan berupa poin bagi siswa yang menjawab dengan benar merupakan bentuk penguatan (reinforcement) yang bertujuan untuk meningkatkan motivasi belajar siswa. Selain itu, model pembelajaran yang digunakan adalah Teams Games Tournament (TGT) yang mendorong kompetisi sehat antar siswa melalui permainan akademik, sehingga pembelajaran menjadi lebih aktif dan menyenangkan.</p>
+      </div>
+     </div>
+    </div>
+    <div id="analisis-modul2" class="analisis-panel hidden">
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div data-template-id="a-m2-konteks" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--blue); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">📌 Konteks</h4>
+       <p data-template-id="a-m2-konteks-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Rencana Pelaksanaan Pembelajaran (RPP) ini digunakan pada kelas VIII pada materi teks puisi dengan fokus pada elemen menulis. Pembelajaran dilakukan dengan mengaitkan teks bacaan sebagai stimulus awal untuk membantu siswa dalam mengembangkan ide penulisan puisi.</p>
+      </div>
+      <div data-template-id="a-m2-tujuan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--yellow); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">🎯 Tujuan</h4>
+       <p data-template-id="a-m2-tujuan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">RPP ini bertujuan agar siswa mampu menulis puisi dengan menggunakan imaji dan majas berdasarkan teks yang telah dibaca. Selain itu, siswa diharapkan mampu mengekspresikan ide dan perasaan secara kreatif melalui karya puisi.</p>
+      </div>
+      <div data-template-id="a-m2-kelebihan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(76, 175, 80); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⭐ Kelebihan</h4>
+       <p data-template-id="a-m2-kelebihan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kelebihan dari pembelajaran ini adalah suasana kelas menjadi lebih kondusif karena siswa lebih fokus dalam proses diskusi kelompok dan pengembangan ide, sehingga pembelajaran berjalan lebih terarah.</p>
+      </div>
+      <div data-template-id="a-m2-kekurangan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(255, 112, 67); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⚠️ Kekurangan</h4>
+       <p data-template-id="a-m2-kekurangan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kekurangan dari pelaksanaan pembelajaran ini adalah terdapat beberapa siswa yang masih mengalami kesulitan dalam mengembangkan imajinasi dan penggunaan majas, sehingga membutuhkan bimbingan lebih intens dari guru.</p>
+      </div>
+      <div data-template-id="a-m2-teori" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4 md:col-span-2" style="border-color: rgb(156, 39, 176); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">📚 Analisis Teori</h4>
+       <p data-template-id="a-m2-teori-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">RPP ini menggunakan teori Konstruktivisme yang menekankan peran aktif siswa dalam membangun pengetahuannya sendiri melalui pengalaman belajar. Penerapan teori tersebut diwujudkan melalui kegiatan berkelompok, di mana siswa menyusun puisi berdasarkan teks cerita yang telah diberikan. Untuk mendukung proses pembelajaran tersebut, digunakan model Problem Based Learning (PBL) yang mendorong siswa untuk berpikir kritis, berdiskusi, dan bekerja sama dalam menyelesaikan tugas yang diberikan.</p>
+      </div>
+     </div>
+    </div>
+    <div id="analisis-media1" class="analisis-panel hidden">
+     <div class="grid md:grid-cols-2 gap-4">
+      <div data-template-id="a-med1-konteks" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--blue); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">📌 Konteks</h4>
+       <p data-template-id="a-med1-konteks-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Media pembelajaran ini digunakan pada kelas IX pada materi teks laporan. Media yang digunakan meliputi Kahoot, Wordwall, PowerPoint (PPT), dan video YouTube sebagai pendukung pembelajaran, khususnya dalam kegiatan tes diagnostik dan penyampaian materi.</p>
+      </div>
+      <div data-template-id="a-med1-tujuan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--yellow); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">🎯 Tujuan</h4>
+       <p data-template-id="a-med1-tujuan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Media pembelajaran ini bertujuan untuk meningkatkan keterlibatan dan perhatian siswa dalam proses pembelajaran, membantu guru dalam mengidentifikasi kemampuan awal siswa, serta mempermudah pemahaman materi teks laporan melalui media yang interaktif dan visual.</p>
+      </div>
+      <div data-template-id="a-med1-kelebihan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(76, 175, 80); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⭐ Kelebihan</h4>
+       <p data-template-id="a-med1-kelebihan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kelebihan penggunaan media Kahoot adalah siswa menjadi lebih aktif dan antusias saat mengikuti tes diagnostik karena dikemas dalam bentuk kuis interaktif. Media Wordwall memudahkan penerapan model TGT sehingga pembelajaran menjadi lebih menyenangkan dan kompetitif. PPT yang dibuat menarik membantu meningkatkan fokus dan perhatian siswa terhadap materi yang disampaikan. Selain itu, penggunaan video YouTube dapat menarik minat siswa karena menyajikan materi secara visual dan kontekstual sehingga lebih mudah dipahami.</p>
+      </div>
+      <div data-template-id="a-med1-kekurangan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(255, 112, 67); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⚠️ Kekurangan</h4>
+       <p data-template-id="a-med1-kekurangan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kekurangan dari penggunaan beberapa media ini adalah ketergantungan pada jaringan internet dan perangkat digital. Selain itu, pada penggunaan Kahoot dan Wordwall, suasana kelas bisa menjadi terlalu ramai sehingga perlu pengelolaan kelas yang baik dari guru agar tetap kondusif.</p>
+      </div>
+     </div>
+    </div>
+    <div id="analisis-media2" class="analisis-panel hidden">
+     <div class="grid md:grid-cols-2 gap-4">
+      <div data-template-id="a-med2-konteks" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--blue); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">📌 Konteks</h4>
+       <p data-template-id="a-med2-konteks-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Media pembelajaran ini digunakan pada kelas VIII pada materi teks puisi. Media yang digunakan meliputi Kahoot sebagai tes diagnostik dan PowerPoint (PPT) sebagai media penyampaian materi pembelajaran.</p>
+      </div>
+      <div data-template-id="a-med2-tujuan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: var(--yellow); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">🎯 Tujuan</h4>
+       <p data-template-id="a-med2-tujuan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Media pembelajaran ini bertujuan untuk meningkatkan keaktifan siswa sejak awal pembelajaran melalui tes diagnostik yang interaktif serta membantu siswa memahami materi teks puisi melalui tampilan PPT yang menarik dan mudah dipahami.</p>
+      </div>
+      <div data-template-id="a-med2-kelebihan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(76, 175, 80); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⭐ Kelebihan</h4>
+       <p data-template-id="a-med2-kelebihan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kelebihan penggunaan Kahoot adalah mampu membuat siswa lebih aktif dan terlibat dalam pembelajaran sejak awal. Sementara itu, PPT yang dirancang secara menarik dapat meningkatkan perhatian siswa dan membantu mereka memahami materi puisi dengan lebih baik.</p>
+      </div>
+      <div data-template-id="a-med2-kekurangan" class="canva-card rounded-xl p-5 bg-white shadow-md border-l-4" style="border-color: rgb(255, 112, 67); background: rgb(255, 255, 255);">
+       <h4 class="font-bold mb-2">⚠️ Kekurangan</h4>
+       <p data-template-id="a-med2-kekurangan-text" class="canva-text text-sm text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Kekurangan dari penggunaan media ini adalah masih terbatasnya variasi media interaktif yang digunakan, sehingga pembelajaran dapat menjadi kurang variatif jika tidak dikombinasikan dengan aktivitas lain. Selain itu, beberapa siswa masih kurang fokus jika hanya mengandalkan presentasi PPT dalam waktu yang cukup lama.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- REFLEKSI AKHIR -->
+  <section id="refleksi" class="w-full py-16 px-4 bg-white">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="refleksi-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Refleksi Akhir</h2>
+    <div class="timeline-scroll flex gap-4 pb-4 mb-8 fade-in"><button type="button" class="refleksi-tab timeline-item flex-shrink-0 w-60 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100 text-left active" data-target="refleksi-1"> <span class="text-xl mb-1 block">📖</span> <span class="font-bold text-sm">Apa yang dipelajari?</span> </button>
+     <div class="flex-shrink-0 flex items-center">
+      <i data-lucide="arrow-right" style="color: var(--blue); width:20px"></i>
+     </div><button type="button" class="refleksi-tab timeline-item flex-shrink-0 w-60 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100 text-left" data-target="refleksi-2"> <span class="text-xl mb-1 block">💪</span> <span class="font-bold text-sm">Pengalaman menantang?</span> </button>
+     <div class="flex-shrink-0 flex items-center">
+      <i data-lucide="arrow-right" style="color: var(--blue); width:20px"></i>
+     </div><button type="button" class="refleksi-tab timeline-item flex-shrink-0 w-60 rounded-xl p-4 bg-white shadow-md border-2 border-blue-100 text-left" data-target="refleksi-3"> <span class="text-xl mb-1 block">💡</span> <span class="font-bold text-sm">Umpan balik?</span> </button>
+    </div>
+    <div id="refleksi-1" class="refleksi-panel fade-in">
+     <div data-template-id="refleksi-1-card" class="canva-card rounded-xl p-6 bg-blue-50 shadow-md" style="background: rgb(235, 248, 255);">
+      <p data-template-id="refleksi-1-text" class="canva-text text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Selama PPL Terbimbing, saya belajar menyusun rencana pembelajaran, membuat media pembelajaran yang kreatif dan menarik, memilih strategi pembelajaran yang sesuai dengan karakteristik peserta didik, serta menyusun LKPD yang dapat membantu siswa mencapai tujuan pembelajaran.</p>
+     </div>
+    </div>
+    <div id="refleksi-2" class="refleksi-panel hidden">
+     <div data-template-id="refleksi-2-card" class="canva-card rounded-xl p-6 bg-yellow-50 shadow-md" style="background: rgb(255, 253, 231);">
+      <p data-template-id="refleksi-2-text" class="canva-text text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Tantangan yang saya hadapi adalah mengajak peserta didik lebih aktif dalam pembelajaran karena beberapa siswa kurang fokus, mengantuk, dan masih bingung saat mengerjakan tugas. Solusi yang saya lakukan adalah memberikan scaffolding, lebih sabar dalam mendampingi siswa, serta menggunakan strategi pembelajaran yang sesuai dengan kebutuhan dan karakteristik peserta didik.</p>
+     </div>
+    </div>
+    <div id="refleksi-3" class="refleksi-panel hidden">
+     <div data-template-id="refleksi-3-card" class="canva-card rounded-xl p-6 bg-blue-50 shadow-md" style="background: rgb(235, 248, 255);">
+      <p data-template-id="refleksi-3-text" class="canva-text text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Guru pamong memberikan saran agar saya meningkatkan volume suara saat mengajar, lebih tepat dalam memilih strategi pembelajaran, serta memanfaatkan teknologi dalam pengumpulan LKPD agar proses pembelajaran menjadi lebih efektif dan menarik.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- FILOSOFI MENGAJAR -->
+  <section id="filosofi" class="w-full py-16 px-4" style="background: linear-gradient(135deg, #E1F5FE, #FFF9C4)">
+   <div class="max-w-4xl mx-auto text-center fade-in">
+    <h2 data-template-id="filosofi-title" class="canva-text font-display text-3xl mb-8" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Filosofi Mengajar</h2>
+    <p data-template-id="filosofi-quote" class="canva-text text-xl italic mb-8 leading-relaxed" style="color: rgb(2, 136, 209); font-weight: 400; font-style: italic; font-size: 16px;">"Ing Ngarso Sung Tulodo, Ing Madya Mangun Karso, Tut Wuri Handayani" menjadi landasan dalam praktik mengajar saya.</p><a href="https://drive.google.com/file/d/14inceuuMPLv8QLhMZd53CCxcH2x23DdG/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-template-id="filosofi-btn" class="canva-button inline-block px-6 py-3 rounded-full text-white font-semibold shadow-lg" style="background: rgb(2, 136, 209); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Lihat Dokumen Filosofi</a>
+   </div>
+  </section><!-- TEORI PRAKTIK -->
+  <section id="teori" class="w-full py-16 px-4 bg-white">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="teori-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Teori &amp; Praktik</h2>
+    <div class="grid md:grid-cols-2 gap-6 fade-in">
+     <div data-template-id="teori-card1" class="canva-card rounded-xl p-6 shadow-md border-t-4" style="border-color: var(--blue); background: #f0f9ff">
+      <h3 data-template-id="teori-card1-title" class="canva-text font-bold text-lg mb-3 flex items-center gap-2" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Teori Perkuliahan</h3>
+      <p data-template-id="teori-card1-text" class="canva-text text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Selama perkuliahan semester 1, saya telah mempelajari berbagai teori dan konsep pembelajaran, seperti pembelajaran berdiferensiasi, pembelajaran kooperatif, penggunaan media pembelajaran yang menarik, serta pentingnya ice breaking dalam proses pembelajaran. Teori-teori tersebut sangat membantu dan menjadi referensi bagi saya dalam merancang serta melaksanakan pembelajaran selama PPL Terbimbing.</p>
+     </div>
+     <div data-template-id="teori-card2" class="canva-card rounded-xl p-6 shadow-md border-t-4" style="border-color: var(--yellow); background: #FFFDE7">
+      <h3 data-template-id="teori-card2-title" class="canva-text font-bold text-lg mb-3 flex items-center gap-2" style="color: rgb(245, 127, 23); font-weight: 700; font-style: normal; font-size: 19px;">Praktik di Sekolah</h3>
+      <p data-template-id="teori-card2-text" class="canva-text text-gray-700 leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Dalam praktiknya, saya menyadari bahwa setiap peserta didik memiliki karakteristik dan kemampuan yang berbeda-beda. Cara memahami materi, tingkat keaktifan, serta kebutuhan belajar setiap siswa juga tidak sama. Oleh karena itu, teori yang telah dipelajari menjadi bekal yang sangat bermanfaat untuk menyesuaikan strategi, metode, dan media pembelajaran agar lebih sesuai dengan kondisi nyata di kelas.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- MODEL GURU -->
+  <section id="model" class="w-full py-16 px-4" style="background: linear-gradient(180deg, #E1F5FE 0%, #ffffff 100%)">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="model-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Model Guru</h2><!-- Visi Hero Card -->
+    <div data-template-id="visi-card" class="canva-card rounded-2xl p-8 mb-12 shadow-xl fade-in text-center" style="background: linear-gradient(135deg, #0288D1, #4FC3F7)">
+     <h3 data-template-id="visi-title" class="canva-text text-2xl font-bold text-white mb-6" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Visi Guru Profesional</h3>
+     <div class="grid sm:grid-cols-2 gap-3 text-left">
+      <p data-template-id="visi-1" class="canva-text bg-white/20 rounded-lg p-3 text-white text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">🌟 Menjadi guru yang inspiratif dan profesional</p>
+      <p data-template-id="visi-2" class="canva-text bg-white/20 rounded-lg p-3 text-white text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">🎨 Mewujudkan pembelajaran yang aktif, kreatif, inovatif, dan menyenangkan</p>
+      <p data-template-id="visi-3" class="canva-text bg-white/20 rounded-lg p-3 text-white text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">📖 Menjadi guru pembelajar sepanjang hayat</p>
+      <p data-template-id="visi-4" class="canva-text bg-white/20 rounded-lg p-3 text-white text-sm" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">🤝 Menjadi fasilitator pembelajaran yang berpihak pada murid</p>
+     </div>
+    </div><!-- Misi Checklist -->
+    <h3 data-template-id="misi-title" class="canva-text font-bold text-xl mb-4 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Misi</h3>
+    <div class="space-y-3 mb-12 fade-in" id="misi-list"><label class="flex items-center gap-3 p-3 rounded-lg bg-white shadow-sm cursor-pointer hover:bg-blue-50 transition"> <input type="checkbox" class="w-5 h-5 rounded accent-blue-500"> <span data-template-id="misi-1" class="canva-text text-gray-700" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Merancang pembelajaran yang inovatif dan bermakna</span> </label> <label class="flex items-center gap-3 p-3 rounded-lg bg-white shadow-sm cursor-pointer hover:bg-blue-50 transition"> <input type="checkbox" class="w-5 h-5 rounded accent-blue-500"> <span data-template-id="misi-2" class="canva-text text-gray-700" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Mengembangkan kompetensi profesional secara berkelanjutan</span> </label> <label class="flex items-center gap-3 p-3 rounded-lg bg-white shadow-sm cursor-pointer hover:bg-blue-50 transition"> <input type="checkbox" class="w-5 h-5 rounded accent-blue-500"> <span data-template-id="misi-3" class="canva-text text-gray-700" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Membangun hubungan positif dengan peserta didik dan komunitas sekolah</span> </label> <label class="flex items-center gap-3 p-3 rounded-lg bg-white shadow-sm cursor-pointer hover:bg-blue-50 transition"> <input type="checkbox" class="w-5 h-5 rounded accent-blue-500"> <span data-template-id="misi-4" class="canva-text text-gray-700" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Menerapkan teknologi dalam proses pembelajaran</span> </label>
+    </div><!-- Kompetensi Skill Cards -->
+    <h3 data-template-id="kompetensi-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Kompetensi yang Ingin Dikembangkan</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 fade-in">
+     <div data-template-id="komp-1" class="canva-card skill-card rounded-xl p-5 text-center shadow-md" style="background: #E3F2FD">
+      <div class="text-3xl mb-2">
+       📚
+      </div>
+      <p data-template-id="komp-1-text" class="canva-text font-semibold text-sm" style="color: rgb(21, 101, 192); font-weight: 600; font-style: normal; font-size: 16px;">Kompetensi Pedagogik</p>
+     </div>
+     <div data-template-id="komp-2" class="canva-card skill-card rounded-xl p-5 text-center shadow-md" style="background: #FFF9C4">
+      <div class="text-3xl mb-2">
+       🎯
+      </div>
+      <p data-template-id="komp-2-text" class="canva-text font-semibold text-sm" style="color: rgb(245, 127, 23); font-weight: 600; font-style: normal; font-size: 16px;">Kompetensi Profesional</p>
+     </div>
+     <div data-template-id="komp-3" class="canva-card skill-card rounded-xl p-5 text-center shadow-md" style="background: #E8F5E9">
+      <div class="text-3xl mb-2">
+       🤝
+      </div>
+      <p data-template-id="komp-3-text" class="canva-text font-semibold text-sm" style="color: rgb(46, 125, 50); font-weight: 600; font-style: normal; font-size: 16px;">Kompetensi Sosial</p>
+     </div>
+     <div data-template-id="komp-4" class="canva-card skill-card rounded-xl p-5 text-center shadow-md" style="background: #FCE4EC">
+      <div class="text-3xl mb-2">
+       💎
+      </div>
+      <p data-template-id="komp-4-text" class="canva-text font-semibold text-sm" style="color: rgb(194, 24, 91); font-weight: 600; font-style: normal; font-size: 16px;">Kompetensi Kepribadian</p>
+     </div>
+    </div><!-- Karakter Badges -->
+    <h3 data-template-id="karakter-title" class="canva-text font-bold text-xl mb-6 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 19px;">Karakter Guru yang Ingin Dibangun</h3>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 fade-in">
+     <div class="badge rounded-xl p-4 text-center bg-white shadow-md">
+      <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2" style="background: var(--blue)">
+       <i data-lucide="shield-check" style="color:white;width:20px;height:20px"></i>
+      </div>
+      <p data-template-id="kar-1" class="canva-text text-xs font-semibold" style="color: rgb(55, 65, 81); font-weight: 600; font-style: normal; font-size: 16px;">Integritas</p>
+     </div>
+     <div class="badge rounded-xl p-4 text-center bg-white shadow-md">
+      <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2" style="background: var(--yellow)">
+       <i data-lucide="lightbulb" style="color:white;width:20px;height:20px"></i>
+      </div>
+      <p data-template-id="kar-2" class="canva-text text-xs font-semibold" style="color: rgb(55, 65, 81); font-weight: 600; font-style: normal; font-size: 16px;">Kreativitas</p>
+     </div>
+     <div class="badge rounded-xl p-4 text-center bg-white shadow-md">
+      <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2" style="background: #4CAF50">
+       <i data-lucide="refresh-cw" style="color:white;width:20px;height:20px"></i>
+      </div>
+      <p data-template-id="kar-3" class="canva-text text-xs font-semibold" style="color: rgb(55, 65, 81); font-weight: 600; font-style: normal; font-size: 16px;">Adaptabilitas</p>
+     </div>
+     <div class="badge rounded-xl p-4 text-center bg-white shadow-md">
+      <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2" style="background: #E91E63">
+       <i data-lucide="heart" style="color:white;width:20px;height:20px"></i>
+      </div>
+      <p data-template-id="kar-4" class="canva-text text-xs font-semibold" style="color: rgb(55, 65, 81); font-weight: 600; font-style: normal; font-size: 16px;">Empati</p>
+     </div>
+     <div class="badge rounded-xl p-4 text-center bg-white shadow-md">
+      <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2" style="background: #FF9800">
+       <i data-lucide="users" style="color:white;width:20px;height:20px"></i>
+      </div>
+      <p data-template-id="kar-5" class="canva-text text-xs font-semibold" style="color: rgb(55, 65, 81); font-weight: 600; font-style: normal; font-size: 16px;">Kolaborasi</p>
+     </div>
+     <div class="badge rounded-xl p-4 text-center bg-white shadow-md">
+      <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center mb-2" style="background: #9C27B0">
+       <i data-lucide="book-open" style="color:white;width:20px;height:20px"></i>
+      </div>
+      <p data-template-id="kar-6" class="canva-text text-xs font-semibold" style="color: rgb(55, 65, 81); font-weight: 600; font-style: normal; font-size: 16px;">Pembelajar Sepanjang Hayat</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- DOKUMENTASI -->
+  <section id="dokumentasi" class="w-full py-16 px-4 bg-white">
+   <div class="max-w-5xl mx-auto">
+    <h2 data-template-id="dok-title" class="canva-text font-display text-3xl text-center mb-12 fade-in" style="color: rgb(2, 136, 209); font-weight: 700; font-style: normal; font-size: 24px;">Dokumentasi</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-in">
+     <div class="group cursor-pointer" onclick="openLightbox(0)">
+      <div class="rounded-xl overflow-hidden shadow-md aspect-square"><img data-template-id="dok-1" class="canva-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" src="observasi.jpeg" alt="Foto observasi sekolah">
+      </div>
+      <p data-template-id="dok-1-label" class="canva-text text-center text-sm mt-2 font-medium text-gray-600" style="color: rgb(74, 85, 104); font-weight: 500; font-style: normal; font-size: 16px;">Observasi Sekolah</p>
+     </div>
+     <div class="group cursor-pointer" onclick="openLightbox(1)">
+      <div class="rounded-xl overflow-hidden shadow-md aspect-square"><img data-template-id="dok-2" class="canva-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" src="mengajar.jpeg" alt="Foto mengajar di kelas">
+      </div>
+      <p data-template-id="dok-2-label" class="canva-text text-center text-sm mt-2 font-medium text-gray-600" style="color: rgb(74, 85, 104); font-weight: 500; font-style: normal; font-size: 16px;">Mengajar</p>
+     </div>
+     <div class="group cursor-pointer" onclick="openLightbox(2)">
+      <div class="rounded-xl overflow-hidden shadow-md aspect-square"><img data-template-id="dok-3" class="canva-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" src="gurupamong.jpeg" alt="Foto bersama guru pamong dan DPL">
+      </div>
+      <p data-template-id="dok-3-label" class="canva-text text-center text-sm mt-2 font-medium text-gray-600" style="color: rgb(74, 85, 104); font-weight: 500; font-style: normal; font-size: 16px;">Bersama Guru Pamong &amp; DPL</p>
+     </div>
+     <div class="group cursor-pointer" onclick="openLightbox(3)">
+      <div class="rounded-xl overflow-hidden shadow-md aspect-square"><img data-template-id="dok-4" class="canva-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" src="kegiatanppg.jpeg" alt="Foto kegiatan PPG">
+      </div>
+      <p data-template-id="dok-4-label" class="canva-text text-center text-sm mt-2 font-medium text-gray-600" style="color: rgb(74, 85, 104); font-weight: 500; font-style: normal; font-size: 16px;">Kegiatan PPG</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- FOOTER -->
+  <footer data-template-id="footer-section" class="canva-footer w-full py-8 px-4 text-center" style="background: #0288D1">
+   <p data-template-id="footer-name" class="canva-text text-white font-bold text-lg mb-1" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Fadhillah Nur Farida</p>
+   <p data-template-id="footer-prodi" class="canva-text text-blue-100 text-sm mb-1" style="color: rgb(179, 229, 252); font-weight: 400; font-style: normal; font-size: 16px;">Pendidikan Bahasa dan Sastra Indonesia</p>
+   <p data-template-id="footer-ppg" class="canva-text text-blue-200 text-sm" style="color: rgb(129, 212, 250); font-weight: 400; font-style: normal; font-size: 16px;">PPG Prajabatan 2026 Gelombang 1</p>
+  </footer><!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()"><button type="button" class="absolute top-4 right-4 text-white text-3xl" onclick="closeLightbox()">×</button> <img id="lightbox-img" class="max-w-[90vw] max-h-[85vh] rounded-xl shadow-2xl object-contain" src="">
+  </div>
+  <script src="/_sdk/ba7a87cbf0298387.editing_sdk.js" integrity="sha512-Tj5coTlt0zVGjhUTG6We0NjzvddIVl9nrFVeLejaQFP8g9Kb83FahoAtAQLehYaTUxeN5sV/r4RJs7ytEpNoVQ=="></script>
+  <script>
+        // Mobile menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(a => {
+            a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Analisis tabs
+        document.querySelectorAll('.analisis-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.analisis-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.analisis-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById(tab.dataset.target).classList.remove('hidden');
+            });
+        });
+
+        // Refleksi tabs
+        document.querySelectorAll('.refleksi-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.refleksi-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.refleksi-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById(tab.dataset.target).classList.remove('hidden');
+            });
+        });
+
+        // Lightbox
+        const dokImages = ['dok-1','dok-2','dok-3','dok-4'];
+        function openLightbox(idx) {
+            const img = document.querySelector(`[data-template-id="${dokImages[idx]}"]`);
+            if (img && img.src) {
+                document.getElementById('lightbox-img').src = img.src;
+                document.getElementById('lightbox').classList.add('open');
+            }
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.getElementById('lightbox-img').src = '';
+        }
+
+        lucide.createIcons();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a10acfd8b0c65f60',t:'MTc4MjI5NDQ1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
+
